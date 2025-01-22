@@ -17,3 +17,5 @@ castelblack : SRV02 running on Windows Server 2019 (with windefender disabled by
 
 meereen : DC03 running on Windows Server 2016 (with windefender enabled by default)
 braavos : SRV03 running on Windows Server 2016 (with windefender enabled by default)
+
+ALL Infomartion on this lab environment can be found [here](https://orange-cyberdefense.github.io/GOAD/labs/GOAD/)
