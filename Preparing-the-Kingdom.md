@@ -1,21 +1,37 @@
-# Overview
+## Overview
 
 In this lab we were preparing our environment for labs to come. We are using the Game Of Active Directory environment as shown below: 
 
 <img width="1271" alt="image" src="https://github.com/user-attachments/assets/4db0e2fd-b900-4245-9fb8-00cc49be7d90" />
 
-**domain sevenkingdoms.local**
+**NOTE** Infomartion on this lab environment can be found [here](https://orange-cyberdefense.github.io/GOAD/labs/GOAD/)
 
-kingslanding : DC01 running on Windows Server 2019 (with windefender enabled by default)
+The goal of this lab is to complete the following tasks: 
 
-**domain north.sevenkingdoms.local**
+1. Verify access to all Virtual Machines (VMs) in the GOAD environment.
+2. Install and configure Sysmon on all Windows systems to collect logs.
+3. Install and configure Velociraptor on the Ubuntu VM.
+4. Deploy the Velociraptor agent on all Windows VMs.
 
-winterfell : DC02 running on Windows Server 2019 (with windefender enabled by default)
-castelblack : SRV02 running on Windows Server 2019 (with windefender disabled by default)
+## Part 1 - Verifying Access 
 
-**domain essos.local**
+Will not dive into this part much, it was pretty straight forward. All credentials for all users within this enterprise can be found [here](https://github.com/Orange-Cyberdefense/GOAD/blob/main/ad/GOAD/data/config.json)
 
-meereen : DC03 running on Windows Server 2016 (with windefender enabled by default)
-braavos : SRV03 running on Windows Server 2016 (with windefender enabled by default)
+Here is the info of the GOAD VM's I set up: 
 
-ALL Infomartion on this lab environment can be found [here](https://orange-cyberdefense.github.io/GOAD/labs/GOAD/)
+| VM Name       | Hostname     | Domain                     | IP Address     |
+|---------------|--------------|----------------------------|----------------|
+| GOAD-DC01     | kingslanding | sevenkingdoms.local        | 192.168.56.10  |
+| GOAD-DC02     | winterfell   | north.sevenkingdoms.local  | 192.168.56.11  |
+| GOAD-DC03     | meereen      | essos.local                | 192.168.56.12  |
+| GOAD-SRV02    | castelblack  | north.sevenkingdoms.local  | 192.168.56.22  |
+| GOAD-SRV03    | braavos      | essos.local                | 192.168.56.23  |
+
+Then we have three of our own VMs: 
+
+| VM Name   | Hostname   | IP Address                                  |
+|-----------|------------|---------------------------------------------|
+| Win11     | Windows11  | 192.168.56.202, 192.168.2.112              |
+| kali      | kali       | 192.168.56.50, 192.168.2.126               |
+| ubuntu    | linuxa     | 192.168.2.128, 192.168.56.201, 172.17.0.1  |
+
