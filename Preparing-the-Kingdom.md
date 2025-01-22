@@ -64,6 +64,9 @@ sysmon.exe -accepteula -i sysmonconfig-export.xml
 sysmon.exe -c
 ```
 
+Now to check if this works you can go to **EventViewer -> Applications and Service Logs -> Microsoft -> Windows -> Sysmon -> Operational** once in here you can check the event IDs to see recent activity on your system. 
+
+Here is a [reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) to see what each Event ID means
 
 
 
