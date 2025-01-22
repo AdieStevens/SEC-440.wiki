@@ -68,6 +68,9 @@ Now to check if this works you can go to **EventViewer -> Applications and Servi
 
 Here is a [reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) to see what each Event ID means
 
+## Part 3 - Installing and Configurating Velociraptor
+
+
 
 
 
