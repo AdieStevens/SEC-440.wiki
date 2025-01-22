@@ -35,3 +35,36 @@ Then we have three of our own VMs:
 | kali      | kali       | 192.168.56.50, 192.168.2.126               |
 | ubuntu    | linuxa     | 192.168.2.128, 192.168.56.201, 172.17.0.1  |
 
+To prove our access we simply logged into each system got the IP Address, hostname and user then took a screenshot. 
+
+## Part 2 - Install Sysmon and Configure Logging 
+
+We were supposed to do this through the Sysmon Config Pusher application in order to do this in the most efficient way, however, that was not working in the moment so I just did it manually on each Windows machine by doing the following: 
+
+1. Download sysmonconfigs to your kali linux machine in a folder called "sysmon"
+
+2. On your kali linux machine open up a terminal and browse to that "sysmon" folder
+
+3. then enter the following command:  
+
+```
+"python3 -m http.server 8000" #this opens up a local server for that directory
+```
+
+4. Set a password for every Administrator there is in each domain (ESSOS, KINGSLANDING, NORTH) 
+
+5. Sign into one of the GOAD boxes with the enterprise admin of whichever domain it is on
+
+6. Go to IE and browse to that IP (the ip that is 192.168.56.x) and download the sysmon.exe and sysmonconfig.xml locally. 
+
+7. From here you just run the following
+
+```
+sysmon.exe -accepteula -i sysmonconfig-export.xml
+sysmon.exe -c
+```
+
+
+
+
+
