@@ -90,8 +90,57 @@ Chmod +x velociraptor-xyz-linux-amd64
 
 # Generate config with interactive input
 
+./velociraptor-xyz-linux-amd64 config generate -i #Defaults on everything except for hostname & user
 
+#Bind server address
+
+sed -e '/bind_address:/{s/127.0.0.1/192.168.56.201/}' -i server.config.yaml
+
+#Configure server
+
+sudo ./velociraptor-xyz-linux-amd64 --config server.config.yaml debian server
+
+#Install server 
+
+Sudo apt install /home/user1/velociraptor/velociraptor_server_xyz_amd65.deb
+
+#Check if the status to confirm its working
+
+Systemctl status velociraptor
+
+#To check to see where what port & address it is using 
+
+Sudo netstat -plunt 
 ```
 
+Once you know the IP & Port being used for the GUI you can browse to it: 
 
+![image](https://github.com/user-attachments/assets/3d80d642-e13f-4eac-86a9-13fa08847257)
 
+## Part 4 - Deploying Velociraptor Agents
+
+1. On kali download the windows velociraptor agent from [here](https://docs.velociraptor.app/downloads/ ) 
+
+2. Then copy your client.config.yaml from your velociraptor server (ubuntu) onto your kali machine. 
+
+3. Puth both of these new downloads (Windows Velociraptor .Exe & Client.config.yaml ) into a folder. Open up a terminal and browse to that folder & then host a local python webserver in that directory. 
+
+4. Then on your Windows machine. Browse to your local web server being hosted by python (192.168.56.50:8000). Then download both files locally to a file on your windows machine. 
+
+5. Next on your windows machine make sure you can browse to your ubuntu/velociraptor server.
+
+6. Once you can confirm that, open up powershell as administrator.
+
+7. Browse to the folder where your .exe and .yaml files are stored. Then run the following command: 
+
+```
+.\velociraptor-xyz-windows-amd64.exe –config .\client.config.yaml service install
+```
+
+8. To confirm that your velociraptor agent is running go to “Services” and find “Velociraptor” and make sure the service is running:
+
+![image](https://github.com/user-attachments/assets/02cf6252-8f34-45e2-b85b-e1dc180ce54a)
+
+9. Then you can verify it is checking in my going to your velociraptor interface and search for your clients: 
+
+![image](https://github.com/user-attachments/assets/00b5a0c3-a9a7-43ce-8ad5-d6a19235f0f0)
