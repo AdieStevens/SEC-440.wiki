@@ -134,7 +134,7 @@ Once you know the IP & Port being used for the GUI you can browse to it:
 7. Browse to the folder where your .exe and .yaml files are stored. Then run the following command: 
 
 ```
-.\velociraptor-xyz-windows-amd64.exe –config .\client.config.yaml service install
+.\velociraptor-xyz-windows-amd64.exe –-config .\client.config.yaml service install
 ```
 
 8. To confirm that your velociraptor agent is running go to “Services” and find “Velociraptor” and make sure the service is running:
