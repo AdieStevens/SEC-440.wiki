@@ -70,7 +70,28 @@ Here is a [reference](https://learn.microsoft.com/en-us/sysinternals/downloads/s
 
 ## Part 3 - Installing and Configurating Velociraptor
 
+First you want to ssh into Ubuntu via Kali: 
 
+```
+ssh user1@192.168.56.201
+
+# Create Velociraptor Directory
+
+mkdir Velocirapter
+cd Velocirapter
+
+# Retrieve Velocirapter download
+
+Wget -c https://github.com/Velocidex/velociraptor/releases/download/v0.73/velociraptor-v0.73.3-linux-amd64 
+
+# Give proper permissions so you can run it
+
+Chmod +x velociraptor-xyz-linux-amd64
+
+# Generate config with interactive input
+
+
+```
 
 
 
