@@ -33,3 +33,109 @@ Next we want to modiify windows host file on our victim machine
 2. Next confirm domain is reachable by pinging 'simlab.local'
 
 ## Task 2 - DLL Injection Investigation
+
+**Overview:**
+
+A malicious script downloads a DLL from an attacker’s server and injects it into an unknown process. You need to determine:
+* The location of the downloaded DLL.
+* Which process it was injected into.
+* The keywords found inside the injected DLL.
+* How to remove the injected DLL.
+
+Steps: 
+
+1. Execute the 'RemoteDLL.exe' on our victim machine as administrator
+
+2. Then open sysmon -> filter log -> Event ID '11' -> enter
+
+You should see a dll file was created that has a malicious name: 
+
+![image](https://github.com/user-attachments/assets/dbc23dbf-4a0b-460c-87af-b33c2222c13e)
+
+4. Do the same but filter for Event ID '8': 
+
+![image](https://github.com/user-attachments/assets/9e4d55f6-5ce8-413c-8e05-9f6b7f748501)
+
+5. Identify the Injected Process
+
+* Open command prompt and run the 'ListDlls' executable from sysinternals
+
+```
+listdlls64.exe > dlls.txt
+```
+
+* Next search the output of this file for the dll
+
+```
+type dlls.txt | findstr /i "usercreds.dll"
+```
+
+![image](https://github.com/user-attachments/assets/796f4d10-471f-445a-ba48-648dcd004a68)
+
+6. Open procexp64 from sysinternals to confirm the injection
+
+* We know the parent process is explorer.exe, sense this is an injected dll we will click this process then press **Ctrl+D** to open the lower pane and list loaded DLLs
+
+* From here you can do a **ctrl+f** and search for 'usercreds.dll.'
+
+![image](https://github.com/user-attachments/assets/d9872c15-e6a9-4391-b618-bd735edeca43)
+
+7. Analyze the DLLs contents using string executable from sysinternals
+
+```
+strtings usercred.dll > strings.txt
+```
+
+* Open this .txt file with a text editor of your choice and take note of any suspicous keywords
+
+8. Unload the injected DLL using process Hacker
+
+* First you need to download process hacker which can be found [here](https://processhacker.sourceforge.io/downloads.php) (it is now named "system informer" 
+
+* Open process hacker and locate process hosting this malicious dll file
+
+* Select 'modules' then find the usercreds.dll, right-click and select unload
+
+![image](https://github.com/user-attachments/assets/205074cc-eedd-4a8a-8552-d0f6f26d1f44)
+
+## Task 3 - Process Injection (Sliver C2 Client) 
+
+**Overview:**
+
+A downloader (SliverC2Downloader.exe) retrieves and executes a Sliver C2 client (runme.exe). You need to:
+
+* Identify the origin of runme.exe.
+* Find how it was executed.
+* Make a copy of your implant.exe, name it runme.exe and make sure it is hosted by your Python web server.
+
+Step: 
+
+1. On our Kali Machine go to your /Public directory and run the following: 
+
+```
+cp implant.exe runme.exe # This copys implant and just renames it for runme.exe
+```
+
+2. Start local python server and grab the newly created runme.exe on the target machine
+
+3. Back in kali start up sliver
+
+```
+sliver-server
+
+mtls
+
+multiplayer
+```
+
+4. Then back on windows machine run the SliverC2Downloader.exe (This injects a sliver client into our victim machine ) 
+
+5. Back on our kali machine you will see a new sliver session was created. Go ahead and use that session id
+
+```
+use <session id> 
+```
+
+Then you are connect into your victims machine 
+
+6. On sysmon (left off here) 
