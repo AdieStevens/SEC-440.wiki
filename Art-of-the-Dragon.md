@@ -138,4 +138,27 @@ use <session id>
 
 Then you are connect into your victims machine 
 
-6. On sysmon (left off here) 
+6. On sysmon we can only confirm the execution of the 'SliverC2Downloader.exe' and where it was connecting to. We cannot find the actual injection process 'runme.exe' because runme.exe was injected into memory, therefore, sysmon cannot detect it
+
+![image](https://github.com/user-attachments/assets/9dbfbb80-b30b-4f0b-9a97-4dc2bcb9190a)
+
+![image](https://github.com/user-attachments/assets/ee66edf3-4d7b-4d41-b4ad-212fe7038836)
+
+7. Run the following command in powershell to try and list the process: 
+
+```
+Get-Process | Where-Object { $_.Path -like "*runme.exe*" }
+```
+
+It should return with nothing - which is correct because again this process is injected into memory
+
+8. We can also use TCPView from sysinternals to check for the address this SliverC2Downloader is connecting to:
+
+![image](https://github.com/user-attachments/assets/7e6d9ae3-e6d8-46c7-b8b1-0e01a9548ac1)
+
+9. If we were to check our registry editor under 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run' we again will not find 'runme.exe' because it is injected into memory and it doesn't exist as a standalone file on disk
+
+## Task 4 - Remotte PE Injection
+
+
+
