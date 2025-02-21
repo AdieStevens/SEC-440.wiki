@@ -160,5 +160,38 @@ It should return with nothing - which is correct because again this process is i
 
 ## Task 4 - Remotte PE Injection
 
+**Overview:**
+
+A downloader executes a fully in-memory PE, which continuously spawns message boxes. You need to:
+* Identify the injection.
+* Find the memory space used by the payload.
+
+Steps: 
+
+1. Run the attack simulation by executing 'RemoteMsgBox32.exe on the victim machine. 
+
+2. Analyze memory space in process explorer
+
+* Open process explorer 
+* Goto the properties of the process then the Strings tab
+* Search for one of the strings in the message box using **ctrl+f**
+
+![image](https://github.com/user-attachments/assets/4c59b054-a25f-461e-8c01-cdc9c40e3e12)
+
+* You will notice you cannot find any text of the message box in there, how come? Because this is not reading the processes memory rather it is reading the exe ALSO it may see it in strings but it would be put into unicode therefore unable for us to interpret
+
+3. Use process hacker to dump memory 
+
+* Open sysinformer (process hacker)
+* Find RemoteMsgBox32.exe and double click on it
+* Go to memory
+* Then we want to dump the correct memory region to find the text message, we dumped the one with the read, write and execute permissions as that is a red flag. 
+* Then once dumped we can go into cmd and run the following command from our sysinternals directory
+
+![image](https://github.com/user-attachments/assets/1c2069ff-2759-4c4c-b53a-056443bad1b5)
+
+* Then we were able to find the string of the message box: 
+
+![image](https://github.com/user-attachments/assets/d7aac20c-5bbf-405f-a77d-a08312f7b5af)
 
 
