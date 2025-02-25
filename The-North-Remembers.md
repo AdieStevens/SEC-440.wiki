@@ -121,3 +121,15 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object { $_
 * Named pipes are critical for both legitimate and malicious IPC.
 * Attackers exploit named pipes for stealthy command execution and lateral movement.
 * Windows Event Logs, Sysmon, and PowerShell are essential tools for detecting and hunting named pipe abuse.
+
+## Task #2 - Detecting PsExec
+
+**Section 1: Introduction to PsExec**
+
+What is PsExec?
+* PsExec is a lightweight tool from Sysinternals Suite that allows administrators to run commands on remote systems.
+* Common use cases:
+    * Remote command execution 
+    * Deploying software
+    * Troubleshooting systems
+* However, threat actors also use PsExec for lateral movement within networks.
