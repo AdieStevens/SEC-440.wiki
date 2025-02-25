@@ -133,3 +133,118 @@ What is PsExec?
     * Deploying software
     * Troubleshooting systems
 * However, threat actors also use PsExec for lateral movement within networks.
+
+Why is PsExec a Security Concern? 
+
+* It provides remote command execution without needing additional software.
+* Attackers often abuse it to move laterally after compromising an initial system.
+* It leaves forensic artifacts that defenders can analyze.
+
+**Section 2: Lab Requirements**
+
+Previous labs have given us all the requirements we need the only thing I had to do was install sysinternals on my target machine
+
+**Section3: Using PsExec for Remote Command Execution**
+
+1. List running processes on target machine
+
+* Target machine: 
+
+![image](https://github.com/user-attachments/assets/c8b351fe-aafa-4b69-a48e-8b276ba6f655)
+
+* Make sure you are in your sysinternals directory and then run this command
+
+```
+.\psexec64.exe \\192.168.56.11 -u north\administrator -i tasklist
+```
+
+![image](https://github.com/user-attachments/assets/bb42487b-4a0f-4e37-828f-151d25ebfe4f)
+
+2. Create a new process on the target system
+
+```
+.\PsExec64.exe \\192.168.56.50 -u north\administrator -s cmd.exe
+```
+
+![image](https://github.com/user-attachments/assets/a78c70fb-03ce-468b-bedc-99ef99de166f)
+
+3. Deploy a malicious file (simulation) 
+
+```
+\PsExec64.exe \\192.168.56.50 -u north\administrator -d -i -s cmd.exe /c “echo Simulating CMD Execution” 
+```
+
+![image](https://github.com/user-attachments/assets/8aa7ceb2-a000-4d99-a58f-6c7cc43b90f4)
+
+![image](https://github.com/user-attachments/assets/2761827d-d23b-4962-9bfe-2a82d6773b8c)
+
+**Section 4: Detetcting PsExec Execution**
+
+Windows Event Logs
+* Relevant Event IDs: 
+   * Event ID 4624 – Logon event (Type 3 for network logon)
+   * Event ID 5145 – Access to a file share
+   * Event ID 4688 – Process creation (Shows PsExec execution)
+        * Last two are only available if auditing is enabled
+
+1. Show at least two succesfsul logon events of Type 3 using powershell 
+
+```
+Get-WinEvent -LogName Security | Where-Object { $_.Id -eq 4624 -and $_.Message -match "Logon Type:\s+3" } | Select-Object TimeCreated, Id, ProviderName, Message -First 2 | Format-List
+```
+
+Sysmon Event Logs
+
+* Relavent Event IDs: 
+   * Event ID 1 – Process Creation (Detects psexec.exe)
+   * Event ID 11 – File Created (psexecsvc.exe is dropped)
+   * Event ID 13 – Registry Value Set (Logs PsExec Service info)
+   * Event ID 17 – Pipe Created (PSEXECSVC pipe created)
+   * Event ID 18 – Connection to Pipe
+
+1. Event ID #1: 
+
+```
+
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {
+    $_.Id -eq 1 -and $_.Message -match "PSEXESVC.exe"
+} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List -Force
+```
+
+2. Event ID #11: 
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {
+    $_.Id -eq 11 -and $_.Message -match "PSEXECSVC.exe"
+} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List
+```
+
+3. Event ID #13: 
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {
+    $_.Id -eq 13 -and $_.Message -match "PSEXESVC"
+} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List
+```
+
+4. Event ID #17: 
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {
+    $_.Id -eq 17 -and $_.Message -match "PSEXESVC"
+} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List
+```
+
+5. Event ID #18: 
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {
+    $_.Id -eq 18 -and $_.Message -match "PSEXESVC"
+} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List
+```
+
+**Conclusion:**
+
+* PsExec is a powerful tool, but it is commonly misused by attackers.
+* Detecting PsExec activity requires monitoring Event Logs and Sysmon.
+* Hardening strategies can prevent unauthorized PsExec execution.
