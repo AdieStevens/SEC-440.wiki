@@ -22,3 +22,102 @@ By the end of the lab, you will have a structured approach to threat hunting, le
 🔹 Query Windows Event Logs and Sysmon logs to detect suspicious execution patterns.
 
 🔹 Correlate logs from multiple sources to develop a clear timeline of an attack.
+
+
+## Task #1 -- Detecting Named Pipes
+
+**Section 1: Introduction to Named Pipes in Windows**
+
+Named pipes are an inter-process communication (IPC) mechanism in Windows that allow data exchange between local and remote processes.
+Common legitimate uses include:
+* Windows RPC (Remote Procedure Call) communications.
+* Client-server applications exchanging data securely.
+* Communication between system processes (e.g., lsass.exe, svchost.exe).
+
+However, adversaries exploit named pipes for covert command execution and stealthy lateral movement (more later in the course) using tools like:
+
+* Cobalt Strike
+* Meterpreter
+* Impacket's SMBExec and PsExec
+* Sliver C2
+
+Why are Named Pipes a Security Concern? 
+
+* Attackers use named pipes to execute commands remotely without dropping files to disk.
+* They facilitate "fileless" attacks that evade traditional antivirus solutions.
+* Named pipes help attackers blend in with legitimate Windows system processes.
+
+**Section : Setting up the Lab**
+
+1. Enable Windows Event Logging for Named Pipes
+
+```
+auditpol /set /subcategory:"Process Creation" /success:enable /failure:enable
+```
+
+2. Verify logging is active:
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 5 |
+Where-Object {$_.Id -eq 4688}
+```
+
+**Section 3: Simulating Named Pipe Remote Execution**
+
+1. Start your kali web server in your Public Directory 
+2. Go to DC02 and browse to your server and download 'NamedPipes.exe'
+3. Go to DC01 and browse ro your server and upload ‘NamedPipesClient.exe”
+4. On your DC02 run NamedPipes.exe
+
+![image](https://github.com/user-attachments/assets/c9da20c2-dddb-41c9-9cbe-df92513eb1f6)
+
+5. On DC01 run ‘NamedPipesClient.exe 192.168.56.11’ 
+
+![image](https://github.com/user-attachments/assets/a04b3b90-0f0e-48b3-ab64-578f10d006b7)
+
+6. Then on DC02 you should see that it also says it was connected successfully
+7. Run a command on through DC01 to execute on DC02:
+
+![image](https://github.com/user-attachments/assets/b5b8a585-e0a0-40f7-a8ce-b01fb9b3f3a9)
+
+NOTE: it says error but it does in fact work 
+
+**Section 4: Detecting Named Pipe Execution**
+
+1. Use Powershell to identify suspicous processes: 
+
+```
+Get-WinEvent -LogName Security | Where-Object { $_.Id -eq 4688 -and $_.Message -match "Pipe" }
+```
+
+![image](https://github.com/user-attachments/assets/90bdc58e-49a3-4590-9f2f-0be8e273754b)
+
+We cannot view the cmd parameters because named pipes are used to hide the actual commands being executed and usually they cannot be seen unless you enable detailed process tracking. 
+
+2. Use pipelist.exe from sysinternals to find the named pipe: 
+
+```
+pipelist64.exe
+```
+
+![image](https://github.com/user-attachments/assets/900bfd3f-00b7-4333-b614-bcc6f47ec870)
+
+3. Detecting named pipes with Sysmon
+
+```
+# Event ID 17 - Named pipe create
+# Event ID 18 - Named pipe connected
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object { $_.Id -eq 17 -or $_.Id -eq 18 }
+```
+
+4. Filter for suspicous pipes 
+
+```
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object { $_.Message -match "PSEXESVC|mimilib|maliciouspipe" }
+```
+
+**Conclusion**
+
+* Named pipes are critical for both legitimate and malicious IPC.
+* Attackers exploit named pipes for stealthy command execution and lateral movement.
+* Windows Event Logs, Sysmon, and PowerShell are essential tools for detecting and hunting named pipe abuse.
