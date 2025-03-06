@@ -146,7 +146,7 @@ Move-Item -Path C:\Path\To\MaliciousFile -Destination C:\Results\Quarantine -For
 
 ## Task 3 - Threat Hunting using Velociraptor
 
-**Step 1 - Getting Ready: **
+**Step 1 - Getting Ready:**
 
 1. Open the Velociraptor web interface and log in.
  * Reminder: https://192.168.56.201:8889/
@@ -172,7 +172,7 @@ Move-Item -Path C:\Path\To\MaliciousFile -Destination C:\Results\Quarantine -For
 
 **NOTE:** You can look at results without extracting them in velociraptor it just is a little trickier reading
 
-**Step 3: Detecting SysInternals Tool Usage: **
+**Step 3: Detecting SysInternals Tool Usage:**
 
 1. Same thing as before but this time chose
 
