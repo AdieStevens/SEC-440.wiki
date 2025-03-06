@@ -6,3 +6,4 @@
 * [[ Art of the Dragon ]]
 * [[ The North Remembers ]]
 * [[ Dracarys - Burning Down Attack Vectors ]]
+* [[ A Man with No Face - Evading Defenses & Gaining Initial Access ]]
