@@ -66,6 +66,31 @@ Right click your victim machine on your Quasar server to interact then we can do
 
 3. Run remote commands: 
 
-![{4EAE59BF-9234-4F9A-B18A-43C2FE7BF392}](https://github.com/user-attachments/assets/e2a4f89a-abea-4db0-a72c-4d3aa2757d80)
+![{F244CF2B-5A7C-48D6-BDE0-3F599963BFE0}](https://github.com/user-attachments/assets/27b1519a-999e-4cc9-a6e9-a1f201577c97)
 
 ![{BC6BD6AC-21AE-446F-8F29-4328866A8A94}](https://github.com/user-attachments/assets/4ff5a429-21b4-40c1-a496-3fd3c6861f54)
+
+4. Key log for passwords or other credentials
+
+![{8B3601B1-4641-48F0-878E-A853344964FD}](https://github.com/user-attachments/assets/2548bb6b-a263-4a7c-a0eb-c34c8dcb0ccb)
+
+![{5152CB27-D1FC-404F-937F-1070FFE53868}](https://github.com/user-attachments/assets/84a5b550-b2c2-422b-b0e5-0f4360531849)
+
+5. Show Desktop Message Box: 
+
+![{9FA29A79-9922-4A82-B1E7-B1D7096F8C8B}](https://github.com/user-attachments/assets/051fb0a6-6437-4329-89ef-633cd000352e)
+
+![{10B971E0-A66D-4E7D-A40D-50600CBD4200}](https://github.com/user-attachments/assets/05b9253a-cbb4-4d0a-911b-9972346b0878)
+
+6. Remote Desktop to monitor user
+
+![{DDCD031D-E636-48B7-B6F0-AAF73A16D9FD}](https://github.com/user-attachments/assets/de5dc1b9-3f38-494e-8037-b71ccdd62cf5)
+
+![{E60377E6-5E64-447C-8BA8-031C058CFE33}](https://github.com/user-attachments/assets/01f7065f-f5a6-48c1-81e0-22c814dee21a)
+
+7. Elevate priveledges: 
+
+![{7DAE83A5-AD3C-484D-BDA4-3BC3780121B3}](https://github.com/user-attachments/assets/14fb1106-a029-4eea-9211-2d95bd989bb3)
+
+
+**NOTE:** These actions can be caught in sysmon (some are easier to catch then others). 
