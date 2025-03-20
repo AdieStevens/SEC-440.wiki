@@ -7,3 +7,4 @@
 * [[ The North Remembers ]]
 * [[ Dracarys - Burning Down Attack Vectors ]]
 * [[ A Man with No Face - Evading Defenses & Gaining Initial Access ]]
+* [[ Hunting Insider Threats and RATS ]] 
