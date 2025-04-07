@@ -9,3 +9,4 @@
 * [[ A Man with No Face - Evading Defenses & Gaining Initial Access ]]
 * [[ Hunting Insider Threats and RATS ]] 
 * [[ The Spider's Web - Reverse Shells ]]
+* [[ Power is Power - Privleedge Escalation ]]
